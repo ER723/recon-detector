@@ -10,7 +10,8 @@ on:
   schedule:
     - cron: '0 5 * * 0'  # weekly, Sundays
 
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   fuzz-config:
@@ -24,6 +25,7 @@ jobs:
         with:
           python-version: "3.12"  # atheris has no wheels for 3.11 or earlier
       - name: Install dependencies
-        run: pip install --require-hashes -r requirements.txt -r requirements-fuzz.txt
+        run: |
+          pip install --only-binary=:all: --require-hashes -r requirements.txt -r requirements-fuzz.txt
       - name: Run fuzzer (bounded time)
         run: python3 fuzz/fuzz_config.py -max_total_time=120 -close_fd_mask=3

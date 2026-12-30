@@ -22,6 +22,9 @@ lock:
 	  echo "# Generated from requirements-fuzz.in - do not hand-edit."; \
 	  echo "# Regenerate with: make lock"; \
 	  uv pip compile requirements-fuzz.in --generate-hashes --python-version 3.12 --no-header; } > requirements-fuzz.txt
+	{ echo "# Hash-pinned Semgrep for .github/workflows/semgrep.yml. Generated from"; \
+	  echo "# requirements-semgrep.in - do not hand-edit. Regenerate with: make lock"; \
+	  uv pip compile requirements-semgrep.in --generate-hashes --python-version 3.12 --no-header; } > requirements-semgrep.txt
 
 test:
 	python3 -m pytest

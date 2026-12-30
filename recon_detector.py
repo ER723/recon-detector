@@ -48,6 +48,7 @@ import sys
 import time
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
+from pathlib import Path
 
 try:
     from scapy.all import ARP, ICMP, IP, TCP, UDP, sniff
@@ -117,15 +118,34 @@ SEVERITY = {
 }
 
 
+MAX_CONFIG_BYTES = 1_000_000  # a real config is a few hundred bytes
+CONFIG_SUFFIXES = (".yaml", ".yml")
+
+
+def _validated_config_path(path):
+    """Resolve a --config argument and refuse anything that is not a
+    reasonably-sized regular YAML file, so the flag can't be used to read
+    arbitrary files (/etc/shadow, devices, FIFOs) or exhaust memory."""
+    p = Path(path).expanduser().resolve()
+    if p.suffix.lower() not in CONFIG_SUFFIXES:
+        sys.exit(f"Invalid config file '{path}': must be a .yaml or .yml file.")
+    if not p.is_file():  # also rejects directories, devices and FIFOs
+        sys.exit(f"Invalid config file '{path}': not a regular file.")
+    if p.stat().st_size > MAX_CONFIG_BYTES:
+        sys.exit(f"Invalid config file '{path}': larger than {MAX_CONFIG_BYTES} bytes.")
+    return p
+
+
 def load_config(path):
     cfg = {k: (dict(v) if isinstance(v, dict) else v) for k, v in DEFAULTS.items()}
     if path:
         if not HAVE_YAML:
             sys.exit("pyyaml not installed; run: pip3 install pyyaml")
-        with open(path) as f:
+        cfg_path = _validated_config_path(path)
+        with open(cfg_path, encoding="utf-8") as f:
             try:
                 user_cfg = yaml.safe_load(f) or {}
-            except yaml.YAMLError as e:
+            except (yaml.YAMLError, UnicodeDecodeError) as e:
                 sys.exit(f"Invalid config file '{path}': not valid YAML.\n{e}")
         if not isinstance(user_cfg, dict):
             sys.exit(

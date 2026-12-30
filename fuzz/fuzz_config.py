@@ -49,7 +49,8 @@ def TestOneInput(data):
     try:
         with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
             f.write(text)
-            path = f.name
+            # False positive: the file is closed when this block exits, before load_config reads it.
+            path = f.name  # nosemgrep
         try:
             load_config(path)
         except SystemExit:

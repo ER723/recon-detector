@@ -193,6 +193,32 @@ def test_load_config_rejects_non_mapping_yaml_cleanly():
             os.unlink(path)
 
 
+def test_load_config_rejects_unsafe_paths(tmp_path):
+    """--config must only accept a small, regular .yaml/.yml file: not an
+    arbitrary file, a directory, a missing path, or an oversized file."""
+    import recon_detector
+
+    not_yaml = tmp_path / "passwd"
+    not_yaml.write_text("root:x:0:0\n")
+    a_dir = tmp_path / "dir.yaml"
+    a_dir.mkdir()
+    big = tmp_path / "big.yaml"
+    big.write_text("a: 1\n" * 10)
+    for bad in (not_yaml, a_dir, tmp_path / "missing.yaml"):
+        with pytest.raises(SystemExit):
+            load_config(str(bad))
+    old = recon_detector.MAX_CONFIG_BYTES
+    recon_detector.MAX_CONFIG_BYTES = 5
+    try:
+        with pytest.raises(SystemExit):
+            load_config(str(big))
+    finally:
+        recon_detector.MAX_CONFIG_BYTES = old
+    good = tmp_path / "ok.yml"
+    good.write_text("alert_cooldown_seconds: 7\n")
+    assert load_config(str(good))["alert_cooldown_seconds"] == 7
+
+
 if __name__ == "__main__":
     test_vertical_scan_triggers_on_many_ports_one_dest()
     test_horizontal_scan_triggers_on_many_dests_not_vertical()

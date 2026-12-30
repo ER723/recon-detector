@@ -16,7 +16,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+        run: |
+          pip install --only-binary=:all: --require-hashes -r requirements.txt -r requirements-dev.txt
       - name: Lint (ruff)
         run: ruff check .
       - name: Type check (mypy)
