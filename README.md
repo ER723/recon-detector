@@ -1,11 +1,12 @@
 # recon-detector
 
-[![tests](https://github.com/ER723/recon-detector/actions/workflows/tests.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/tests.yml)
+[![Detection Rule Tests](https://img.shields.io/github/actions/workflow/status/ER723/recon-detector/tests.yml?branch=main&label=Detection%20Rule%20Tests)](https://github.com/ER723/recon-detector/actions/workflows/tests.yml)
 [![CodeQL](https://github.com/ER723/recon-detector/actions/workflows/codeql.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/codeql.yml)
 [![Semgrep](https://github.com/ER723/recon-detector/actions/workflows/semgrep.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/semgrep.yml)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Gitleaks](https://github.com/ER723/recon-detector/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/gitleaks.yml)
 [![Fuzzing](https://github.com/ER723/recon-detector/actions/workflows/fuzz.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/fuzz.yml)
-[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=ER723_recon-detector&metric=alert_status)](https://sonarcloud.io/summary/overall?id=ER723_recon-detector)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ER723_recon-detector&metric=alert_status)](https://sonarcloud.io/summary/overall?id=ER723_recon-detector)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025e8c?logo=dependabot)](.github/dependabot.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](pyproject.toml)
