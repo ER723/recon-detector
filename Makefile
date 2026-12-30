@@ -24,7 +24,11 @@ lock:
 	  uv pip compile requirements-fuzz.in --generate-hashes --python-version 3.12 --no-header; } > requirements-fuzz.txt
 	{ echo "# Hash-pinned Semgrep for .github/workflows/semgrep.yml. Generated from"; \
 	  echo "# requirements-semgrep.in - do not hand-edit. Regenerate with: make lock"; \
-	  uv pip compile requirements-semgrep.in --generate-hashes --python-version 3.12 --no-header; } > requirements-semgrep.txt
+	  echo "# Semgrep pins mcp==1.29.0 and wcmatch~=8.3, both of which have known CVEs."; \
+	  echo "# requirements-semgrep-overrides.txt forces the fixed versions, so this file"; \
+	  echo "# MUST be installed with --no-deps (the workflow does). Remove the overrides"; \
+	  echo "# once a Semgrep release ships with fixed pins."; \
+	  uv pip compile requirements-semgrep.in --generate-hashes --python-version 3.12 --override requirements-semgrep-overrides.txt --no-header; } > requirements-semgrep.txt
 
 test:
 	python3 -m pytest

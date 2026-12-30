@@ -6,7 +6,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Gitleaks](https://github.com/ER723/recon-detector/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/gitleaks.yml)
 [![Fuzzing](https://github.com/ER723/recon-detector/actions/workflows/fuzz.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/fuzz.yml)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ER723_recon-detector&metric=alert_status)](https://sonarcloud.io/summary/overall?id=ER723_recon-detector)
+[![Quality gate status](https://sonarqube.us/api/project_badges/measure?project=ER723_recon-detector&metric=alert_status)](https://sonarqube.us/summary/new_code?id=ER723_recon-detector)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025e8c?logo=dependabot)](.github/dependabot.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](pyproject.toml)
