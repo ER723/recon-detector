@@ -9,6 +9,7 @@
 [![Fuzzing](https://github.com/ER723/recon-detector/actions/workflows/fuzz.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/fuzz.yml)
 [![Quality gate status](https://sonarqube.us/api/project_badges/measure?project=ER723_recon-detector&metric=alert_status)](https://sonarqube.us/summary/new_code?id=ER723_recon-detector)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025e8c?logo=dependabot)](.github/dependabot.yml)
+[![PyPI](https://img.shields.io/pypi/v/recon-detector)](https://pypi.org/project/recon-detector/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](pyproject.toml)
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/recon-detector)](https://www.repo-grade.com/report/er723/recon-detector)
@@ -61,6 +62,15 @@ small network where you just want a clear signal: "someone is scanning me."
 - Root/sudo (raw packet capture requires it)
 
 ## Install
+
+From PyPI:
+
+```bash
+pip3 install recon-detector
+sudo python3 -m recon_detector --help
+```
+
+Or from source (hash-pinned dependencies):
 
 ```bash
 git clone https://github.com/ER723/recon-detector.git
