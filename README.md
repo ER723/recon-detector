@@ -4,6 +4,7 @@
 [![CodeQL](https://github.com/ER723/recon-detector/actions/workflows/codeql.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/codeql.yml)
 [![Semgrep](https://github.com/ER723/recon-detector/actions/workflows/semgrep.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/semgrep.yml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Bandit](https://github.com/ER723/recon-detector/actions/workflows/bandit.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/bandit.yml)
 [![Gitleaks](https://github.com/ER723/recon-detector/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/gitleaks.yml)
 [![Fuzzing](https://github.com/ER723/recon-detector/actions/workflows/fuzz.yml/badge.svg)](https://github.com/ER723/recon-detector/actions/workflows/fuzz.yml)
 [![Quality gate status](https://sonarqube.us/api/project_badges/measure?project=ER723_recon-detector&metric=alert_status)](https://sonarqube.us/summary/new_code?id=ER723_recon-detector)
@@ -317,7 +318,7 @@ intervention after a cold `sudo reboot` on the Kali test VM.
 ## Running tests
 
 ```bash
-make check      # lint (ruff) + type check (mypy) + tests with coverage - same as CI
+make check      # lint (ruff) + type check (mypy) + security scan (bandit) + tests with coverage - same as CI
 make test        # just tests, with coverage
 make lint        # just ruff
 make typecheck   # just mypy

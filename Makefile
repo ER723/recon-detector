@@ -1,4 +1,4 @@
-.PHONY: install test lint typecheck check lock fuzz
+.PHONY: install test lint typecheck security check lock fuzz
 
 install:
 	pip install --require-hashes -r requirements.txt -r requirements-dev.txt --break-system-packages
@@ -39,8 +39,12 @@ lint:
 typecheck:
 	mypy recon_detector.py
 
+# Bandit: static analysis for common Python security mistakes.
+security:
+	bandit -q -r recon_detector.py fuzz
+
 # Runs everything CI runs, in the same order, so you can check before pushing.
-check: lint typecheck test
+check: lint typecheck security test
 
 # Requires requirements-fuzz.txt (Python 3.12+, Linux only - see that file's
 # header). Runs until Ctrl+C; pass e.g. `-max_total_time=60` via FLAGS for a
