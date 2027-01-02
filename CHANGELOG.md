@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2027-01-02
+
+### Security and CI
+- Release assets are now signed with Sigstore (keyless) and published with a `.sigstore.json` bundle.
+- Added a Bandit security-lint workflow and a `make security` target.
+- Raised test coverage to about 95% with packet-level tests.
+- Branch protection on `main`: pull requests and passing checks are required.
+
 ## [1.0.0] - 2026-12-31
 
 First tagged release.
