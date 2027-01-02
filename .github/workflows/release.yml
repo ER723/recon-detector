@@ -1,0 +1,45 @@
+name: Release
+
+# Builds a source archive for each published GitHub release, signs it with
+# Sigstore (keyless, using this workflow's OIDC identity) and attaches the
+# archive plus its .sigstore.json bundle to the release. That signature is what
+# OpenSSF Scorecard's Signed-Releases check looks for.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    name: Build and sign release assets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # upload assets to the release
+      id-token: write   # Sigstore keyless signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+
+      - name: Build source archive
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          mkdir dist
+          git archive --format=tar.gz --prefix="recon-detector-${TAG}/" \
+            -o "dist/recon-detector-${TAG}.tar.gz" "${TAG}"
+
+      - name: Sign with Sigstore
+        uses: sigstore/gh-action-sigstore-python@790bc6befb9d733738f18d8f895854b453640ec9 # v3.5.0
+        with:
+          inputs: dist/*.tar.gz
+
+      - name: Attach archive and signature to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          REPO: ${{ github.repository }}
+        run: gh release upload "${TAG}" dist/* --clobber --repo "${REPO}"
