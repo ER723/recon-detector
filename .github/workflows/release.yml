@@ -1,9 +1,12 @@
 name: Release
 
-# Builds a source archive for each published GitHub release, signs it with
-# Sigstore (keyless, using this workflow's OIDC identity) and attaches the
-# archive plus its .sigstore.json bundle to the release. That signature is what
-# OpenSSF Scorecard's Signed-Releases check looks for.
+# For each published GitHub release:
+#  - sign: builds a source archive, signs it with Sigstore (keyless, using this
+#    workflow's OIDC identity) and attaches archive + .sigstore.json bundle to
+#    the release (what OpenSSF Scorecard's Signed-Releases check looks for).
+#  - publish-pypi: builds the sdist and wheel and uploads them to PyPI with
+#    trusted publishing (OIDC, no stored token). PyPI side: pending/trusted
+#    publisher for ER723/recon-detector, workflow release.yml, environment pypi.
 on:
   release:
     types: [published]
@@ -43,3 +46,30 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
           REPO: ${{ github.repository }}
         run: gh release upload "${TAG}" dist/* --clobber --repo "${REPO}"
+
+  publish-pypi:
+    name: Publish to PyPI
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write   # PyPI trusted publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install build frontend (hash-pinned)
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r requirements-build.txt
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
