@@ -15,3 +15,6 @@ dist/
 crash-*
 fuzz-*.log
 corpus/
+
+# Local environment files (see .env.example)
+.env
